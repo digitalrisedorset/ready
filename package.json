@@ -1,5 +1,4 @@
 {
-  "private": true,
   "type": "module",
   "scripts": {
     "lint": "eslint .",
@@ -20,10 +19,5 @@
   "dependencies": {
     "dotenv": "^17.4.2",
     "rollup-plugin-visualizer": "^7.0.1"
-  },
-  "workspaces": [
-    "services/orchestrator",
-    "packages/*",
-    "widgets/*"
-  ]
+  }
 }

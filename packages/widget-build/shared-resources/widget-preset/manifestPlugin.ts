@@ -7,10 +7,7 @@ type Options = {
     version: string
 }
 
-export function manifestPlugin<TPlugin>({
-    widgetName,
-    version
-}: Options): TPlugin {
+export function manifestPlugin<TPlugin>({ widgetName, version }: Options): TPlugin {
     if (!widgetName) {
         throw new Error('manifestPlugin requires widgetName')
     }
@@ -19,9 +16,9 @@ export function manifestPlugin<TPlugin>({
         name: 'reactedge-manifest-plugin',
         apply: 'build',
 
-        generateBundle(options, bundle) {
+        generateBundle(options: any, bundle: any) {
             const entries = Object.entries(bundle).filter(
-                ([fileName, chunk]) =>
+                ([fileName, chunk]: any) =>
                     chunk.type === 'chunk' && fileName.endsWith('.iife.js')
             )
 
@@ -31,7 +28,7 @@ export function manifestPlugin<TPlugin>({
                 )
             }
 
-            const [fileName, chunk] = entries[0]
+            const [fileName, chunk]: any = entries[0]
 
             const hash = createHash('sha256')
                 .update(chunk.code)
@@ -67,7 +64,6 @@ export function manifestPlugin<TPlugin>({
 
             fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2))
 
-            // eslint-disable-next-line no-console
             console.log(`✔ Manifest generated: ${manifestPath}`)
         }
     } as TPlugin

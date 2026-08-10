@@ -3,20 +3,18 @@ export function createWidgetBuildDefaults<TBuild>(
         widgetName: string;
         version: string;
         entry: string;
-        outDir: string;
     }
 ): TBuild {
-    const {widgetName, version, entry, outDir } = options;
+    const {widgetName, version, entry } = options;
 
     return {
-        outDir,
+        outDir: `../../workspace/release/source/${widgetName}/`,
         cssCodeSplit: false,
         emptyOutDir: false,
         lib: {
             entry,
             name: `ReactEdge_${widgetName}`,
             fileName: () => `widget-${widgetName}@${version}.iife.js`,
-            cssFileName: `widget-${widgetName}`,
             formats: ["iife"],
         },
         rollupOptions: {
