@@ -1,12 +1,17 @@
 import {WidgetRoot} from "./bootstrap/widget-root.tsx";
 import {createRoot, hydrateRoot} from "react-dom/client";
-import type {StaticWidgetOptions} from "@reactedge/public-api/WidgetOptions.ts";
+
+export interface WidgetOptions {
+    container: HTMLElement;
+    contract: unknown;
+    hydrate?: boolean;
+}
 
 export function Widget({
        container,
        contract,
        hydrate = false,
-   }: StaticWidgetOptions) {
+   }: WidgetOptions) {
     const element = (
         <WidgetRoot contract={contract} />
     );

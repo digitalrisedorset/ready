@@ -1,11 +1,10 @@
-import { Widget } from "../Widget.tsx";
+import {Widget} from "../Widget.tsx";
 import { ResourceLoader } from "@reactedge/framework/contract";
-import { WidgetActivity } from "@reactedge/framework/activity";
-import { WIDGET_ID } from "../Config.ts";
+import {WidgetActivity} from "@reactedge/framework/activity";
 
 async function main() {
     const loader = new ResourceLoader();
-    const activity = new WidgetActivity(WIDGET_ID)
+    const activity = new WidgetActivity()
     const contract = await loader.loadContract("default.json");
     const container = document.getElementById("root")!;
 
